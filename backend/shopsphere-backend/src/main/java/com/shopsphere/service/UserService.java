@@ -9,7 +9,7 @@ import com.shopsphere.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.shopsphere.exception.EmailAlreadyRegisteredException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -39,7 +39,7 @@ public class UserService {
 
         // 2. Check for duplicate email
         if (userRepository.existsByEmail(normalizedEmail)) {
-            throw new IllegalArgumentException(
+            throw new EmailAlreadyRegisteredException(
                     "An account with this email already exists"
             );
         }
